@@ -1,0 +1,1 @@
+export default function StoryPage({ params }: { params: { storyId: string } }) { return <div>Story {params.storyId}</div>; }

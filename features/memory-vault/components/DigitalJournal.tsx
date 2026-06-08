@@ -1,0 +1,1 @@
+export default function DigitalJournal() { return <div>Journal</div>; }

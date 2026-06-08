@@ -1,0 +1,1 @@
+export default function PrivacySettings() { return <div>Privacy</div>; }

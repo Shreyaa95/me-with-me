@@ -1,0 +1,1 @@
+export default function CommunityCard() { return <div>Community</div>; }

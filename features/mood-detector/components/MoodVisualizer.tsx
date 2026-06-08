@@ -1,0 +1,1 @@
+export default function MoodVisualizer() { return <div>Mood</div>; }

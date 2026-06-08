@@ -1,0 +1,1 @@
+export default function PostModeratorPanel() { return <div>Moderator</div>; }

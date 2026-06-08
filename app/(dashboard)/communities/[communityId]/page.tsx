@@ -1,0 +1,1 @@
+export default function CommunityPage({ params }: { params: { communityId: string } }) { return <div>Community {params.communityId}</div>; }

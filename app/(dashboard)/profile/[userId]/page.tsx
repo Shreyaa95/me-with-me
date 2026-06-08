@@ -1,0 +1,1 @@
+export default function UserProfilePage({ params }: { params: { userId: string } }) { return <div>Profile for {params.userId}</div>; }

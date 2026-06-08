@@ -1,0 +1,1 @@
+export default function BioEditor() { return <div>Bio</div>; }

@@ -1,0 +1,1 @@
+export default function AccountForm() { return <div>Account</div>; }

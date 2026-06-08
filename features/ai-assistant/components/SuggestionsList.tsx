@@ -1,0 +1,1 @@
+export default function SuggestionsList() { return <div>Suggestions</div>; }

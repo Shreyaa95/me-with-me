@@ -1,0 +1,1 @@
+export default function ChatbotInterface() { return <div>AI Chat</div>; }

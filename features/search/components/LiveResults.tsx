@@ -1,0 +1,1 @@
+export default function LiveResults() { return <div>Results</div>; }

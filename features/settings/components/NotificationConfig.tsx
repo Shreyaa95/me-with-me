@@ -1,0 +1,1 @@
+export default function NotificationConfig() { return <div>Config</div>; }

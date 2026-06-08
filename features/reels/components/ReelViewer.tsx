@@ -1,0 +1,1 @@
+export default function ReelViewer() { return <div>Reels</div>; }

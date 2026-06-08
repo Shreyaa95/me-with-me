@@ -1,65 +1,93 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
+import { useModeStore } from '@/store';
+
+export default function SplashPage() {
+  const router = useRouter();
+  const { setAuthenticated } = useModeStore();
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    // Reset session so the user always goes through the registration flow on fresh startup/entry
+    setAuthenticated(false);
+
+    // Wait 2.8 seconds, then trigger redirection to register page
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+      setTimeout(() => {
+        router.push('/register');
+      }, 500); // Allow fadeout animation to complete
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, [router, setAuthenticated]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <AnimatePresence>
+      {showSplash && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF7F2] dark:bg-neutral-950"
+        >
+          {/* Logo container with pulse & rotate animation */}
+          <motion.div
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ 
+              scale: [0.5, 1.05, 1],
+              opacity: 1,
+            }}
+            transition={{ 
+              duration: 1.2,
+              ease: [0.34, 1.56, 0.64, 1],
+            }}
+            className="flex flex-col items-center gap-6"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-full bg-white dark:bg-neutral-900 shadow-2xl flex items-center justify-center p-6 border border-slate-100/50">
+              {/* Inner glowing ring */}
+              <motion.div 
+                animate={{
+                  scale: [1, 1.1, 1],
+                  opacity: [0.3, 0.6, 0.3],
+                }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 2.5,
+                  ease: 'easeInOut',
+                }}
+                className="absolute inset-0 rounded-full bg-[#FADADD]/30 dark:bg-neutral-800/30 filter blur-md"
+              />
+              <div className="relative w-full h-full">
+                <Image
+                  src="/images/logo.png"
+                  alt="Logo"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 144px, 176px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+
+
+          </motion.div>
+
+          {/* Loading spinner at the bottom */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="absolute bottom-16 flex flex-col items-center gap-2"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className="w-5 h-5 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-800 dark:border-t-neutral-100 animate-spin" />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

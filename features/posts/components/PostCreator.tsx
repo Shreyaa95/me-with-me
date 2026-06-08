@@ -1,0 +1,1 @@
+export default function PostCreator() { return <div>Create Post</div>; }
